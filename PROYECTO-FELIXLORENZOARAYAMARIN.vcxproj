@@ -141,6 +141,17 @@
   <ItemGroup>
     <ClCompile Include="PROYECTO-FELIXLORENZOARAYAMARIN.cpp" />
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Algoritmos.h" />
+    <ClInclude Include="ArbolBST.h" />
+    <ClInclude Include="ArregloDinamico.h" />
+    <ClInclude Include="Cola.h" />
+    <ClInclude Include="ListaEnlazada.h" />
+    <ClInclude Include="Pedido.h" />
+    <ClInclude Include="Pila.h" />
+    <ClInclude Include="Producto.h" />
+    <ClInclude Include="Utilidades.h" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
