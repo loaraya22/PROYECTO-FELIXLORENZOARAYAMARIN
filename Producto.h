@@ -1,11 +1,9 @@
-// Producto.h
-// Registro de un producto del menú de la cafetería.
 #pragma once
 #include <iostream>
 #include <iomanip>
 #include <string>
 
-const std::string MONEDA = "CRC ";   // Se puede cambiar por "₡" si la consola lo soporta
+const std::string MONEDA = "CRC ";  
 
 struct Producto {
     int codigo = 0;

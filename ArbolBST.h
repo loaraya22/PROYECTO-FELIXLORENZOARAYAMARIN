@@ -1,6 +1,3 @@
-// ArbolBST.h
-// Árbol binario de búsqueda de productos, ordenado por CÓDIGO.
-// Regla: menores a la izquierda, mayores a la derecha.
 #pragma once
 #include <iostream>
 #include "Producto.h"
@@ -57,7 +54,6 @@ public:
         return insertado;
     }
 
-    // Búsqueda iterativa: baja por la izquierda o derecha según el código.
     const Producto* buscar(int codigo) const {
         NodoArbol* actual = raiz;
         while (actual != nullptr) {

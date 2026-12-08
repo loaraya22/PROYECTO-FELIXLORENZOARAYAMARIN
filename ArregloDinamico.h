@@ -1,16 +1,12 @@
-// ArregloDinamico.h
-// Arreglo dinámico implementado desde cero (sin std::vector).
-// Cuando se llena, crea un arreglo el doble de grande y copia los datos.
 #pragma once
 
 template <typename T>
 class ArregloDinamico {
 private:
-    T* datos;        // memoria reservada en el heap
-    int cantidad;    // elementos realmente guardados
-    int capacidad;   // espacio total reservado
+    T* datos;        
+    int cantidad;    
+    int capacidad;   
 
-    // Duplica la capacidad: nuevo arreglo, copiar, liberar el viejo.
     void redimensionar() {
         int nuevaCapacidad = capacidad * 2;
         T* nuevo = new T[nuevaCapacidad];
@@ -26,7 +22,6 @@ public:
 
     ~ArregloDinamico() { delete[] datos; }
 
-    // Se prohíbe copiar para evitar liberar la misma memoria dos veces.
     ArregloDinamico(const ArregloDinamico&) = delete;
     ArregloDinamico& operator=(const ArregloDinamico&) = delete;
 

@@ -1,6 +1,3 @@
-// Cola.h
-// Cola de pedidos pendientes (FIFO) implementada con nodos enlazados.
-// Se inserta por el final y se atiende por el frente.
 #pragma once
 #include <iostream>
 #include "Pedido.h"
@@ -12,8 +9,8 @@ struct NodoCola {
 
 class Cola {
 private:
-    NodoCola* frente;   // primero en salir
-    NodoCola* final;    // último en entrar
+    NodoCola* frente;   
+    NodoCola* final;    
     int cantidad;
 
 public:
@@ -38,26 +35,23 @@ public:
         cantidad++;
     }
 
-    // Retira el pedido del frente y lo devuelve en 'salida'.
     bool desencolar(Pedido& salida) {
         if (estaVacia()) return false;
         NodoCola* aEliminar = frente;
         salida = aEliminar->dato;
         frente = frente->siguiente;
-        if (frente == nullptr) final = nullptr;   // la cola quedó vacía
+        if (frente == nullptr) final = nullptr;  
         delete aEliminar;
         cantidad--;
         return true;
     }
 
-    // Consulta el siguiente pedido sin retirarlo.
     bool verFrente(Pedido& salida) const {
         if (estaVacia()) return false;
         salida = frente->dato;
         return true;
     }
 
-    // Recorre sin modificar. Se muestra en orden de atención.
     void mostrar() const {
         if (estaVacia()) { std::cout << "No hay pedidos pendientes.\n"; return; }
         int posicion = 1;
@@ -67,7 +61,6 @@ public:
         }
     }
 
-    // Quita un pedido específico (para cancelaciones), reenlazando los nodos.
     bool eliminarPorNumero(int numero, Pedido& eliminado) {
         NodoCola* anterior = nullptr;
         NodoCola* actual = frente;

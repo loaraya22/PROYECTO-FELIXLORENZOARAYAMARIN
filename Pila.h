@@ -1,13 +1,10 @@
-// Pila.h
-// Pila (LIFO) para el historial de operaciones, implementada con nodos.
-// La última operación registrada es la primera que se muestra.
 #pragma once
 #include <iostream>
 #include <string>
 
 struct NodoPila {
     std::string dato;
-    NodoPila* abajo;   // nodo que quedó debajo
+    NodoPila* abajo;   
 };
 
 class Pila {
@@ -23,13 +20,11 @@ public:
 
     bool estaVacia() const { return cima == nullptr; }
 
-    // Apila: el nuevo nodo pasa a ser la cima.
     void push(const std::string& texto) {
         cima = new NodoPila{texto, cima};
         cantidad++;
     }
 
-    // Desapila la cima.
     bool pop(std::string& salida) {
         if (estaVacia()) return false;
         NodoPila* aEliminar = cima;
@@ -40,7 +35,6 @@ public:
         return true;
     }
 
-    // Muestra de la cima hacia abajo (lo más reciente primero).
     void mostrar() const {
         std::cout << "HISTORIAL DE OPERACIONES\n";
         if (estaVacia()) { std::cout << "(sin operaciones registradas)\n"; return; }

@@ -1,5 +1,3 @@
-// ListaEnlazada.h
-// Lista simplemente enlazada para los pedidos ya procesados.
 #pragma once
 #include <iostream>
 #include "Pedido.h"
@@ -29,7 +27,6 @@ public:
 
     bool estaVacia() const { return cabeza == nullptr; }
 
-    // Agrega al final (recorre hasta el último nodo).
     void agregar(const Pedido& p) {
         NodoLista* nuevo = new NodoLista{p, nullptr};
         if (cabeza == nullptr) {
@@ -48,14 +45,12 @@ public:
             mostrarPedido(actual->dato);
     }
 
-    // Devuelve un puntero al pedido o nullptr si no existe.
     const Pedido* buscar(int numero) const {
         for (NodoLista* actual = cabeza; actual != nullptr; actual = actual->siguiente)
             if (actual->dato.numero == numero) return &actual->dato;
         return nullptr;
     }
 
-    // Elimina modificando los enlaces: el nodo anterior "salta" al eliminado.
     bool eliminar(int numero) {
         NodoLista* anterior = nullptr;
         NodoLista* actual = cabeza;
@@ -63,9 +58,9 @@ public:
             anterior = actual;
             actual = actual->siguiente;
         }
-        if (actual == nullptr) return false;           // no existe
-        if (anterior == nullptr) cabeza = actual->siguiente;   // era la cabeza
-        else anterior->siguiente = actual->siguiente;          // era intermedio o último
+        if (actual == nullptr) return false;          
+        if (anterior == nullptr) cabeza = actual->siguiente;   
+        else anterior->siguiente = actual->siguiente;          
         delete actual;
         cantidad--;
         return true;

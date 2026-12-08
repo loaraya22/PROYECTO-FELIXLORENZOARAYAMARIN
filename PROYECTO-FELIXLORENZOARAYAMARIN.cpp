@@ -4,7 +4,7 @@
 #include <iostream>
 #include <string>
 #ifdef _WIN32
-#include <windows.h>   // para configurar la consola en UTF-8 (tildes)
+#include <windows.h>   
 #endif
 #include "Utilidades.h"
 #include "Producto.h"
@@ -18,20 +18,17 @@
 
 using namespace std;
 
-// Agrupa todas las estructuras del sistema para pasarlas a las funciones.
 struct Sistema {
     ArregloDinamico<Producto> productos;
-    ArregloDinamico<Pedido> todosLosPedidos;   // registro general (para consultas por número/estado)
+    ArregloDinamico<Pedido> todosLosPedidos;   
     Cola pendientes;
     ListaEnlazada procesados;
     Pila historial;
     ArbolBST arbol;
-    int siguientePedido = 101;                 // número consecutivo de pedidos
+    int siguientePedido = 101;                
 };
 
-// ====================== PRODUCTOS ======================
 
-// Inserta en el arreglo y en el árbol, y deja constancia en el historial.
 bool registrarProducto(Sistema& s, const Producto& p) {
     if (busquedaSecuencialCodigo(s.productos, p.codigo) != -1) return false;
     s.productos.agregar(p);
@@ -76,7 +73,6 @@ void consultarProducto(Sistema& s) {
         pos = busquedaSecuencialCodigo(s.productos, leerEntero("Código a buscar: ", 1, 999999));
     }
     else {
-        // La búsqueda binaria exige datos ordenados por el criterio de búsqueda (código).
         if (!estaOrdenadoPorCodigo(s.productos)) {
             ordenarInsercion(s.productos, menorPorCodigo);
             cout << "(Los productos se ordenaron por código antes de la búsqueda binaria)\n";
@@ -98,7 +94,6 @@ void ordenarYListar(Sistema& s) {
 }
 
 void cargarEjemplos(Sistema& s) {
-    // Datos de ejemplo (en desorden a propósito, para probar ordenamiento y árbol).
     struct Dato { int c; const char* n; const char* cat; double p; };
     Dato ejemplos[] = {
         {103, "Café americano", "Bebidas calientes", 1200}, {101, "Cappuccino", "Bebidas calientes", 1800},
@@ -129,7 +124,6 @@ void menuProductos(Sistema& s) {
     }
 }
 
-// ====================== PEDIDOS ======================
 
 void registrarPedido(Sistema& s) {
     cout << "\n--- Registrar pedido ---\n";
@@ -139,7 +133,6 @@ void registrarPedido(Sistema& s) {
     string cliente = leerTexto("\nNombre del cliente: ");
     int codigo = leerEntero("Código del producto: ", 1, 999999);
 
-    // El producto se localiza con el árbol binario de búsqueda.
     const Producto* prod = s.arbol.buscar(codigo);
     if (prod == nullptr) { cout << "  [!] No existe un producto con ese código.\n"; return; }
     if (!prod->disponible) { cout << "  [!] El producto no está disponible.\n"; return; }
@@ -153,18 +146,17 @@ void registrarPedido(Sistema& s) {
     p.nombreProducto = prod->nombre;
     p.cantidad = cantidad;
     p.precioUnitario = prod->precio;
-    p.total = cantidad * prod->precio;          // cálculo automático del total
+    p.total = cantidad * prod->precio;         
     p.estado = ESTADO_PENDIENTE;
 
     s.todosLosPedidos.agregar(p);
-    s.pendientes.encolar(p);                    // entra al final de la cola (FIFO)
+    s.pendientes.encolar(p);                   
     s.historial.push("Pedido #" + to_string(p.numero) + " registrado");
 
     cout << "\nPedido registrado y agregado a la cola:\n";
     mostrarPedido(p);
 }
 
-// Busca un pedido en el registro general. Devuelve la posición o -1.
 int buscarPedidoGeneral(const Sistema& s, int numero) {
     for (int i = 0; i < s.todosLosPedidos.tamano(); i++)
         if (s.todosLosPedidos.obtener(i).numero == numero) return i;
@@ -212,21 +204,16 @@ void menuPendientes(Sistema& s) {
 void procesarPedido(Sistema& s) {
     cout << "\n--- Procesar pedido ---\n";
     Pedido p;
-    // 1. Identificar el siguiente pedido de la cola
     if (!s.pendientes.verFrente(p)) { cout << "No hay pedidos pendientes por procesar.\n"; return; }
     cout << "Pedidos en cola antes de procesar:\n";
     s.pendientes.mostrar();
-    // 2. Mostrar la información del pedido
     cout << "\nAtendiendo el siguiente pedido:\n";
     mostrarPedido(p);
-    // 3. Cambiar su estado a "Entregado"
     p.estado = ESTADO_ENTREGADO;
     cambiarEstadoGeneral(s, p.numero, ESTADO_ENTREGADO);
-    // 4. Retirarlo de la cola de pendientes
     Pedido retirado;
     s.pendientes.desencolar(retirado);
-    s.procesados.agregar(p);                    // pasa a la lista enlazada de procesados
-    // 5. Registrar la operación en el historial
+    s.procesados.agregar(p);                    
     s.historial.push("Pedido #" + to_string(p.numero) + " entregado");
 
     cout << "\nPedido #" << p.numero << " entregado.\nPedidos que siguen en cola:\n";
@@ -276,7 +263,6 @@ void menuConsultas(Sistema& s) {
     }
 }
 
-// ====================== ÁRBOL ======================
 
 void menuArbol(Sistema& s) {
     while (true) {
@@ -298,11 +284,10 @@ void menuArbol(Sistema& s) {
     }
 }
 
-// ====================== MENÚ PRINCIPAL ======================
 
 int main() {
 #ifdef _WIN32
-    SetConsoleOutputCP(CP_UTF8);   // muestra bien tildes y eñes
+    SetConsoleOutputCP(CP_UTF8);   
     SetConsoleCP(CP_UTF8);
 #endif
     Sistema sistema;
